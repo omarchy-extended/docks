@@ -1,0 +1,53 @@
+{
+  "title": "Docks",
+  "icon": "󱂩",
+  "order": 40,
+  "description": "Dock bars on the screen edges.",
+  "switch": {
+    "checked": "[ ! -e \"${XDG_STATE_HOME:-$HOME/.local/state}/omext/docks/disabled\" ]",
+    "toggle": "if \"$HOME/.local/bin/omext-dock\" enabled; then \"$HOME/.local/bin/omext-dock\" disable; else \"$HOME/.local/bin/omext-dock\" enable; fi"
+  },
+  "settings": [
+    {
+      "type": "choice",
+      "file": "docks",
+      "key": "iconStyle",
+      "default": "color",
+      "label": "Icons",
+      "choices": [
+        [
+          "color",
+          "In color"
+        ],
+        [
+          "mono",
+          "Plain"
+        ],
+        [
+          "mixed",
+          "Plain until running"
+        ]
+      ],
+      "after": "omarchy-shell -q omext.docks refresh"
+    },
+    {
+      "type": "choice",
+      "file": "docks",
+      "key": "separatorLook",
+      "default": "line",
+      "label": "Separators",
+      "choices": [
+        [
+          "line",
+          "A line"
+        ],
+        [
+          "space",
+          "A space"
+        ]
+      ],
+      "after": "omarchy-shell -q omext.docks refresh"
+    }
+  ],
+  "links": []
+}
